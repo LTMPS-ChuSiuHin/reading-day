@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025-2026 悅讀．越讀．閱讀日</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32; /* 草本綠 - 學生 */
+            --secondary-color: #d35400; /* 典雅褐 */
+            --accent-color: #f1c40f; /* 亮黃 */
+            --teacher-color: #00695c; /* 深海綠 - 教師 */
+            --bg-color: #f6f8f6; /* 淺草綠背景 */
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#e0ebd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        /* 標題區塊 (更新漸變與動畫) */
+        .header-banner {
+            background: linear-gradient(135deg, #2e7d32, #4caf50, #1b5e20, #4caf50);
+            background-size: 300% 300%;
+            animation: gradientShift 12s ease infinite;
+            position: relative;
+            padding: 50px 20px 80px;
+            margin-bottom: -40px;
+            border-radius: 0 0 50% 50% / 20px;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.25);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header-title {
+            font-family: "標楷體", "BiauKai", "KaiTi", "DFKai-SB", serif;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px var(--accent-color);
+            letter-spacing: 2px;
+            line-height: 1.3;
+        }
+
+        .header-subtitle {
+            font-family: 'Noto Sans TC', sans-serif;
+            letter-spacing: 1px;
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* 內頁專用樣式 */
+        .inner-view {
+            padding-top: 60px; 
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 卡片特效 */
+        .section-card {
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* 強化卡片邊緣的裝飾線 */
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #4caf50 50%, #a5d6a7 100%);
+        }
+
+        .teacher-card::before { 
+            background: linear-gradient(180deg, var(--teacher-color) 0%, #26a69a 50%, #80cbc4 100%); 
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+        
+        /* 輸入框 */
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #eee;
+            padding: 12px 15px;
+            background-color: #fdfdfd;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(211, 84, 0, 0.2);
+        }
+
+        /* 強化按鈕的立體感與 Hover 流光效果 */
+        .btn-custom {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: bold;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+            background-size: 200% auto; 
+        }
+
+        .btn-primary-custom {
+            background-image: linear-gradient(45deg, var(--primary-color) 0%, #4caf50 50%, var(--primary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-success-custom {
+            background-image: linear-gradient(45deg, var(--secondary-color) 0%, #e67e22 50%, var(--secondary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
+        }
+
+        .btn-teacher-custom {
+            background-image: linear-gradient(45deg, var(--teacher-color) 0%, #26a69a 50%, var(--teacher-color) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 105, 92, 0.3);
+        }
+
+        .btn-custom:hover {
+            background-position: right center;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        /* 進度條特效 */
+        .progress {
+            height: 30px;
+            border-radius: 15px;
+            background-color: #e9ecef;
+            margin-bottom: 10px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 0.85rem;
+        }
+        
+        .progress-bar {
+            line-height: 30px;
+            font-weight: bold;
+            transition: width 1.5s ease-in-out; 
+        }
+
+        /* 動畫類別 */
+        .hidden { display: none !important; }
+        .animate-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* 班級狀況網格 */
+        .class-grid-container { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; text-align: center; }
+        .class-status-badge { padding: 10px 5px; border-radius: 8px; font-weight: bold; background-color: #f1f1f1; color: #999; border: 1px solid #ddd; transition: all 0.3s;}
+        .class-status-badge.done { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .class-status-badge.done-teacher { background-color: var(--teacher-color); color: white; border-color: var(--teacher-color); box-shadow: 0 2px 5px rgba(0, 105, 92, 0.3); }
+        
+        .stat-detail-badge { font-size: 0.9em; padding: 5px 10px; border-radius: 8px; background: #f8f9fa; border: 1px solid #eee; margin-bottom: 5px; display: inline-block; }
+
+        /* 角色選單卡片 */
+        .role-card { text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: default; }
+        .role-icon { font-size: 3.5rem; margin-bottom: 1rem; color: var(--text-color); }
+
+        /* 自定義 Radio Button 樣式 */
+        .custom-radio-group .btn-check:checked + .btn { background-color: #6c757d; color: white; border-color: #6c757d; }
+        .teacher-radio .btn-check:checked + .btn { background-color: var(--teacher-color); border-color: var(--teacher-color); }
+        .custom-radio-group .btn { border: 1px solid #ced4da; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner text-center">
+        <h1 class="display-4 fw-bold header-title mb-2">📚 2025-2026 🌿</h1>
+        <h2 class="header-subtitle fs-3 mb-3">悅讀．越讀．閱讀日</h2>
+        <p class="text-white opacity-75 fs-6 mb-0">中醫藥主題活動 - 電子問卷系統</p>
+    </div>
+
+    <div class="container" style="max-width: 900px; margin-top: 20px;">
+        
+        <div id="main-menu" class="py-4">
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-5 animate-up" style="animation-delay: 0.1s">
+                    <div class="section-card role-card">
+                        <i class="bi bi-mortarboard-fill role-icon" style="color: var(--primary-color);"></i>
+                        <h3 class="fw-bold mb-4">學生問卷</h3>
+                        <div class="d-grid gap-2 w-100">
+                            <button class="btn btn-primary-custom btn-custom btn-lg" onclick="showForm('student')">
+                                <i class="bi bi-pencil-square me-2"></i>填寫問卷
+                            </button>
+                            <button class="btn btn-success-custom btn-custom btn-lg" onclick="loadStats('student')">
+                                <i class="bi bi-bar-chart-fill me-2"></i>查看結果
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-5 animate-up" style="animation-delay: 0.2s">
+                    <div class="section-card role-card teacher-card">
+                        <i class="bi bi-person-workspace role-icon" style="color: var(--teacher-color);"></i>
+                        <h3 class="fw-bold mb-4">教師問卷</h3>
+                        <div class="d-grid gap-2 w-100">
+                            <button class="btn btn-teacher-custom btn-custom btn-lg" onclick="showForm('teacher')">
+                                <i class="bi bi-pencil-square me-2"></i>填寫問卷
+                            </button>
+                            <button class="btn btn-success-custom btn-custom btn-lg" onclick="loadStats('teacher')">
+                                <i class="bi bi-bar-chart-fill me-2"></i>查看結果
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="student-form-view" class="hidden inner-view">
+            <div class="d-flex justify-content-between align-items-center mb-4 animate-up">
+                <button class="btn btn-light rounded-pill shadow-sm text-secondary px-3" onclick="resetView()"><i class="bi bi-arrow-left me-1"></i> 返回</button>
+                <h4 class="fw-bold m-0 text-secondary">學生問卷輸入</h4>
+                <div style="width: 80px;"></div>
+            </div>
+            <form id="studentSurveyForm">
+                <div class="section-card animate-up delay-1">
+                    <h5 class="section-title"><i class="bi bi-person-badge"></i>基本資料</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">級別 (P.1-6)</label>
+                            <select class="form-select" id="grade" required>
+                                <option value="" selected disabled>請選擇級別</option>
+                                <option value="1">P.1</option>
+                                <option value="2">P.2</option>
+                                <option value="3">P.3</option>
+                                <option value="4">P.4</option>
+                                <option value="5">P.5</option>
+                                <option value="6">P.6</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">班別 (A-E)</label>
+                            <select class="form-select" id="class" required>
+                                <option value="" selected disabled>請選擇班別</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">作答問卷人數</label>
+                            <input type="number" class="form-control" id="totalCount" min="1" placeholder="例如: 30" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card animate-up delay-2">
+                    <h5 class="section-title"><i class="bi bi-1-circle-fill"></i>1. 我認同在禮堂的「中醫藥文化的智慧」講座能培養我對中華文化傳統的欣賞及國民身份的認同。</h5>
+                    <div class="row g-3">
+                        <div class="col-4 text-center"><label class="form-label text-success fw-bold">認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q1" data-field="agree" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-warning fw-bold" style="color: #d35400!important;">中立</label><input type="number" class="form-control data-input text-center fs-5" data-group="q1" data-field="neutral" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-danger fw-bold">不認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q1" data-field="disagree" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="section-card animate-up delay-3">
+                    <h5 class="section-title"><i class="bi bi-2-circle-fill"></i>2. 我認同在閱讀日前的中醫預習活動（工作紙或網上測試）能幫助我初步認識講座內容。</h5>
+                    <div class="row g-3">
+                        <div class="col-4 text-center"><label class="form-label text-success fw-bold">認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q2" data-field="agree" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-warning fw-bold" style="color: #d35400!important;">中立</label><input type="number" class="form-control data-input text-center fs-5" data-group="q2" data-field="neutral" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-danger fw-bold">不認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q2" data-field="disagree" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="section-card animate-up delay-2">
+                    <h5 class="section-title"><i class="bi bi-3-circle-fill"></i>3. 我認同透過繪本《情緒大飯店》的故事，能協助我加強發展正面的價值觀（如仁愛、同理心、尊重他人）。</h5>
+                    <div class="row g-3">
+                        <div class="col-4 text-center"><label class="form-label text-success fw-bold">認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q3" data-field="agree" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-warning fw-bold" style="color: #d35400!important;">中立</label><input type="number" class="form-control data-input text-center fs-5" data-group="q3" data-field="neutral" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-danger fw-bold">不認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q3" data-field="disagree" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="section-card animate-up delay-3">
+                    <h5 class="section-title"><i class="bi bi-4-circle-fill"></i>4. 我認同活動日能提升我閱讀健康生活類圖書（包括身、心靈）的興趣。</h5>
+                    <div class="row g-3">
+                        <div class="col-4 text-center"><label class="form-label text-success fw-bold">認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q4" data-field="agree" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-warning fw-bold" style="color: #d35400!important;">中立</label><input type="number" class="form-control data-input text-center fs-5" data-group="q4" data-field="neutral" min="0"></div>
+                        <div class="col-4 text-center"><label class="form-label text-danger fw-bold">不認同</label><input type="number" class="form-control data-input text-center fs-5" data-group="q4" data-field="disagree" min="0"></div>
+                    </div>
+                </div>
+
+                <div class="section-card animate-up delay-2">
+                    <h5 class="section-title"><i class="bi bi-5-circle-fill"></i>5. 你最喜歡哪一個活動？</h5>
+                    <p class="text-muted small mb-3">請輸入各項活動的投票人數</p>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="row align-items-center"><label class="col-sm-8 col-form-label fw-medium fs-5">A. 中醫藥講座</label><div class="col-sm-4"><input type="number" class="form-control data-input" data-group="q5" data-field="a" min="0" placeholder="人數"></div></div>
+                        <div class="row align-items-center"><label class="col-sm-8 col-form-label fw-medium fs-5">B. 繪本共讀《情緒大飯店》</label><div class="col-sm-4"><input type="number" class="form-control data-input" data-group="q5" data-field="b" min="0" placeholder="人數"></div></div>
+                        <div class="row align-items-center"><label class="col-sm-8 col-form-label fw-medium fs-5">C. 安靜閱讀</label><div class="col-sm-4"><input type="number" class="form-control data-input" data-group="q5" data-field="c" min="0" placeholder="人數"></div></div>
+                        <div class="row align-items-center"><label class="col-sm-8 col-form-label fw-medium fs-5">D. 校長、老師及同學圖書分享</label><div class="col-sm-4"><input type="number" class="form-control data-input" data-group="q5" data-field="d" min="0" placeholder="人數"></div></div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-3 mb-5 animate-up delay-3">
+                    <button type="submit" class="btn btn-primary-custom btn-lg shadow-lg">提交學生數據</button>
+                    <button type="button" class="btn btn-light btn-lg text-secondary" onclick="resetView()">取消</button>
+                </div>
+            </form>
+        </div>
+        
+        <div id="student-stats-view" class="hidden inner-view">
+            <div class="d-flex justify-content-between align-items-center mb-4 animate-up">
+                <h3 class="fw-bold" style="color: var(--primary-color);">學生問卷統計結果</h3>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="resetView()">返回</button>
+            </div>
+            <div id="student-stats-content"></div>
+            <div class="text-center mt-5 mb-5 animate-up"><button class="btn btn-secondary rounded-pill px-4 shadow-sm" onclick="resetView()">返回主選單</button></div>
+        </div>
+
+
+        <div id="teacher-form-view" class="hidden inner-view">
+            <div class="d-flex justify-content-between align-items-center mb-4 animate-up">
+                <button class="btn btn-light rounded-pill shadow-sm text-secondary px-3" onclick="resetView()"><i class="bi bi-arrow-left me-1"></i> 返回</button>
+                <h4 class="fw-bold m-0" style="color: var(--teacher-color);">教師問卷</h4>
+                <div style="width: 80px;"></div>
+            </div>
+
+            <form id="teacherSurveyForm">
+                <div class="section-card teacher-card animate-up delay-1">
+                    <h5 class="section-title" style="color: var(--teacher-color);"><i class="bi bi-person-badge"></i>基本資料</h5>
+                    <div class="mb-3">
+                        <label class="form-label">教師編號 (1-55)</label>
+                        <input type="number" class="form-control" id="teacherId" min="1" max="55" placeholder="請輸入編號" required style="max-width: 200px;">
+                    </div>
+                </div>
+
+                <div class="section-card teacher-card animate-up delay-2">
+                    <h5 class="section-title" style="color: var(--teacher-color);">1. 學生積極投入今天的活動。</h5>
+                    <div class="btn-group w-100 custom-radio-group teacher-radio" role="group">
+                        <input type="radio" class="btn-check" name="t_q1" id="t_q1_agree" value="agree" required>
+                        <label class="btn btn-outline-secondary" for="t_q1_agree">認同</label>
+                        <input type="radio" class="btn-check" name="t_q1" id="t_q1_neutral" value="neutral">
+                        <label class="btn btn-outline-secondary" for="t_q1_neutral">中立</label>
+                        <input type="radio" class="btn-check" name="t_q1" id="t_q1_disagree" value="disagree">
+                        <label class="btn btn-outline-secondary" for="t_q1_disagree">不認同</label>
+                    </div>
+                </div>
+
+                <div class="section-card teacher-card animate-up delay-2">
+                    <h5 class="section-title" style="color: var(--teacher-color);">2. （參與禮堂講座教師適用）透過今天的活動，學生能更認識中醫藥的智慧，並培養學生對中華文化傳統的欣賞及國民身份的認同。</h5>
+                    <div class="btn-group w-100 custom-radio-group teacher-radio" role="group">
+                        <input type="radio" class="btn-check" name="t_q2" id="t_q2_agree" value="agree" required>
+                        <label class="btn btn-outline-secondary" for="t_q2_agree">認同</label>
+                        <input type="radio" class="btn-check" name="t_q2" id="t_q2_neutral" value="neutral">
+                        <label class="btn btn-outline-secondary" for="t_q2_neutral">中立</label>
+                        <input type="radio" class="btn-check" name="t_q2" id="t_q2_disagree" value="disagree">
+                        <label class="btn btn-outline-secondary" for="t_q2_disagree">不認同</label>
+                    </div>
+                </div>
+
+                <div class="section-card teacher-card animate-up delay-3">
+                    <h5 class="section-title" style="color: var(--teacher-color);">3. 我認同透過繪本《情緒大飯店》的故事，能協助學生加強發展正面的價值觀（如仁愛、同理心、尊重他人）。</h5>
+                    <div class="btn-group w-100 custom-radio-group teacher-radio" role="group">
+                        <input type="radio" class="btn-check" name="t_q3" id="t_q3_agree" value="agree" required>
+                        <label class="btn btn-outline-secondary" for="t_q3_agree">認同</label>
+                        <input type="radio" class="btn-check" name="t_q3" id="t_q3_neutral" value="neutral">
+                        <label class="btn btn-outline-secondary" for="t_q3_neutral">中立</label>
+                        <input type="radio" class="btn-check" name="t_q3" id="t_q3_disagree" value="disagree">
+                        <label class="btn btn-outline-secondary" for="t_q3_disagree">不認同</label>
+                    </div>
+                </div>
+
+                <div class="section-card teacher-card animate-up delay-3">
+                    <h5 class="section-title" style="color: var(--teacher-color);">4. 我認同活動日能提升學生閱讀健康生活類圖書（包括身、心靈）的興趣。</h5>
+                    <div class="btn-group w-100 custom-radio-group teacher-radio" role="group">
+                        <input type="radio" class="btn-check" name="t_q4" id="t_q4_agree" value="agree" required>
+                        <label class="btn btn-outline-secondary" for="t_q4_agree">認同</label>
+                        <input type="radio" class="btn-check" name="t_q4" id="t_q4_neutral" value="neutral">
+                        <label class="btn btn-outline-secondary" for="t_q4_neutral">中立</label>
+                        <input type="radio" class="btn-check" name="t_q4" id="t_q4_disagree" value="disagree">
+                        <label class="btn btn-outline-secondary" for="t_q4_disagree">不認同</label>
+                    </div>
+                </div>
+
+                <div class="section-card teacher-card animate-up delay-3">
+                    <h5 class="section-title" style="color: var(--teacher-color);">5. 其他意見</h5>
+                    <textarea class="form-control" id="t_q5" rows="4" placeholder="請輸入文字 (如有)"></textarea>
+                </div>
+
+                <div class="d-grid gap-3 mb-5 animate-up delay-3">
+                    <button type="submit" class="btn btn-teacher-custom btn-lg shadow-lg">提交教師問卷</button>
+                    <button type="button" class="btn btn-light btn-lg text-secondary" onclick="resetView()">取消</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="teacher-stats-view" class="hidden inner-view">
+            <div class="d-flex justify-content-between align-items-center mb-4 animate-up">
+                <h3 class="fw-bold" style="color: var(--teacher-color);">教師問卷統計結果</h3>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="resetView()">返回</button>
+            </div>
+            <div id="teacher-stats-content"></div>
+            <div class="text-center mt-5 mb-5 animate-up"><button class="btn btn-secondary rounded-pill px-4 shadow-sm" onclick="resetView()">返回主選單</button></div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-body text-center p-5">
+                    <div class="mb-3"><i class="bi bi-check-circle-fill text-success display-1"></i></div>
+                    <h3 class="fw-bold text-dark mb-3">上載成功！</h3>
+                    <p class="text-muted">數據已安全儲存至資料庫。</p>
+                    <button type="button" class="btn btn-primary-custom rounded-pill px-5 mt-3" data-bs-dismiss="modal" onclick="window.resetView()">好的</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; display:none;"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCrnUJbEIw4zyYg2B7zSHk6O1_Pka077uM",
+            authDomain: "art-festival2026.firebaseapp.com",
+            projectId: "art-festival2026",
+            storageBucket: "art-festival2026.firebasestorage.app",
+            messagingSenderId: "588461231876",
+            appId: "1:588461231876:web:5e743a19ebbfa84cbbca51"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const modal = new bootstrap.Modal(document.getElementById('successModal'));
+
+        // 新活動的 Collection 名稱 (悅讀日)
+        const STUDENT_COLLECTION = "surveys_student_read26";
+        const TEACHER_COLLECTION = "surveys_teacher_read26";
+
+        // 教師代號表 (1-72號) 根據提供的CSV更新
+        const teacherNames = {
+            1:"玲", 2:"蔡", 3:"景", 4:"顧", 5:"浣", 6:"彤", 7:"式", 8:"黎", 9:"鳳", 10:"嘉",
+            11:"潔", 12:"俊", 13:"邦", 14:"馮", 15:"寶", 16:"軒", 17:"勤", 18:"堯", 19:"菁", 20:"曹",
+            21:"俞", 22:"雅", 23:"樂", 24:"婷", 25:"駱", 26:"婉", 27:"洪", 28:"詩", 29:"敏", 30:"心",
+            31:"冼", 32:"雯", 33:"石", 34:"宇", 35:"翠", 36:"晴", 37:"靖", 38:"信", 39:"楚", 40:"彭",
+            41:"采", 42:"湘", 43:"姍", 44:"韻", 45:"暉", 46:"温", 47:"驊", 48:"慧", 49:"陽", 50:"芷",
+            51:"東", 52:"梅", 53:"玉", 54:"潤", 55:"宜",
+        };
+
+        // ================= UI Navigation Logic =================
+        window.resetView = function() {
+            const views = document.querySelectorAll('.inner-view');
+            views.forEach(v => v.classList.add('hidden'));
+            document.getElementById('main-menu').classList.remove('hidden');
+            const menu = document.getElementById('main-menu');
+            menu.querySelectorAll('.animate-up').forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; 
+                el.style.animation = '';
+            });
+            window.scrollTo(0, 0);
+        }
+
+        window.showForm = function(type) {
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('student-form-view').classList.add('hidden');
+            document.getElementById('teacher-form-view').classList.add('hidden');
+
+            document.getElementById(`${type}-form-view`).classList.remove('hidden');
+
+            if(type === 'student') {
+                document.getElementById('studentSurveyForm').reset();
+            } else if (type === 'teacher') {
+                document.getElementById('teacherSurveyForm').reset();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        window.loadStats = function(type) {
+            // 新密碼驗證: read
+            const pwd = prompt("請輸入密碼以查看統計結果：");
+            if (pwd !== "read") {
+                alert("密碼錯誤，拒絕存取。");
+                return;
+            }
+
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('student-stats-view').classList.add('hidden');
+            document.getElementById('teacher-stats-view').classList.add('hidden');
+
+            document.getElementById(`${type}-stats-view`).classList.remove('hidden');
+
+            if (type === 'student') loadStudentStats();
+            else if (type === 'teacher') loadTeacherStats();
+            
+            window.scrollTo(0, 0);
+        }
+
+        // ================= Student Logic =================
+        document.getElementById('studentSurveyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '處理中...';
+
+            const formData = {
+                grade: document.getElementById('grade').value,
+                class: document.getElementById('class').value,
+                totalCount: parseInt(document.getElementById('totalCount').value) || 0,
+                timestamp: new Date(),
+                data: {}
+            };
+            e.target.querySelectorAll('.data-input').forEach(input => {
+                const group = input.dataset.group;
+                const field = input.dataset.field;
+                const val = parseInt(input.value) || 0;
+                if (!formData.data[group]) formData.data[group] = {};
+                formData.data[group][field] = val;
+            });
+
+            try {
+                await addDoc(collection(db, STUDENT_COLLECTION), formData);
+                triggerConfetti();
+                modal.show();
+            } catch (error) {
+                console.error(error);
+                alert("上載失敗，請檢查網絡。");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // ================= Teacher Logic =================
+        document.getElementById('teacherSurveyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '處理中...';
+
+            const getRadioVal = (name) => {
+                const el = document.querySelector(`input[name="${name}"]:checked`);
+                return el ? el.value : null;
+            };
+
+            const formData = {
+                teacherId: document.getElementById('teacherId').value,
+                q1: getRadioVal('t_q1'),
+                q2: getRadioVal('t_q2'),
+                q3: getRadioVal('t_q3'),
+                q4: getRadioVal('t_q4'),
+                q5: document.getElementById('t_q5').value,
+                timestamp: new Date()
+            };
+
+            try {
+                await addDoc(collection(db, TEACHER_COLLECTION), formData);
+                triggerConfetti();
+                modal.show();
+            } catch (error) {
+                console.error(error);
+                alert("上載失敗，請檢查網絡。");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // ================= Teacher Stats =================
+        async function loadTeacherStats() {
+            const contentDiv = document.getElementById('teacher-stats-content');
+            contentDiv.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-2 text-muted">正在連線資料庫...</p></div>';
+
+            try {
+                const querySnapshot = await getDocs(collection(db, TEACHER_COLLECTION));
+                const latestSurveys = {}; 
+                const submittedTeachers = new Set();
+
+                querySnapshot.forEach((doc) => {
+                    const d = doc.data();
+                    const key = d.teacherId;
+                    const docTime = d.timestamp ? (d.timestamp.seconds * 1000) : 0;
+                    if (!latestSurveys[key] || docTime > latestSurveys[key].docTime) {
+                        latestSurveys[key] = { ...d, docTime: docTime };
+                    }
+                });
+                
+                const filteredData = Object.values(latestSurveys);
+                const totalRespondents = filteredData.length;
+
+                let stats = {
+                    q1: { agree: 0, neutral: 0, disagree: 0, label: "1. 學生積極投入今天的活動。", labelA: "認同", labelN: "中立", labelD: "不認同" },
+                    q2: { agree: 0, neutral: 0, disagree: 0, label: "2. （參與禮堂講座教師適用）透過今天的活動，學生能更認識中醫藥的智慧，並培養學生對中華文化傳統的欣賞及國民身份的認同。", labelA: "認同", labelN: "中立", labelD: "不認同" },
+                    q3: { agree: 0, neutral: 0, disagree: 0, label: "3. 我認同透過繪本《情緒大飯店》的故事，能協助學生加強發展正面的價值觀（如仁愛、同理心、尊重他人）。", labelA: "認同", labelN: "中立", labelD: "不認同" },
+                    q4: { agree: 0, neutral: 0, disagree: 0, label: "4. 我認同活動日能提升學生閱讀健康生活類圖書（包括身、心靈）的興趣。", labelA: "認同", labelN: "中立", labelD: "不認同" },
+                    comments: []
+                };
+
+                filteredData.forEach(d => {
+                    const tId = parseInt(d.teacherId, 10);
+                    if (!isNaN(tId)) submittedTeachers.add(tId);
+
+                    ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+                        if(d[q] && stats[q][d[q]] !== undefined) stats[q][d[q]]++;
+                    });
+                    if(d.q5 && d.q5.trim() !== "") stats.comments.push(d.q5);
+                });
+
+                if (totalRespondents === 0) {
+                    contentDiv.innerHTML = '<div class="alert alert-info text-center shadow-sm">目前資料庫中暫無教師數據。</div>';
+                    return;
+                }
+
+                // 加入新的漸變背景
+                let html = `<div class="row mb-4 animate-up"><div class="col-12"><div class="card text-white text-center p-4 border-0 shadow" style="background: linear-gradient(135deg, var(--teacher-color) 0%, #26a69a 50%, #4db6ac 100%); border-radius: 20px;"><h1 class="m-0 display-3 fw-bold counter-anim" data-target="${totalRespondents}">0</h1><p class="m-0 opacity-75">教師總作答人數</p></div></div></div>`;
+
+                let delayCounter = 1;
+                ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+                    const s = stats[q];
+                    const pAgree = totalRespondents ? Math.round((s.agree/totalRespondents)*100) : 0;
+                    const pNeutral = totalRespondents ? Math.round((s.neutral/totalRespondents)*100) : 0;
+                    const pDisagree = totalRespondents ? Math.round((s.disagree/totalRespondents)*100) : 0;
+
+                    html += `<div class="section-card teacher-card animate-up" style="animation-delay: ${delayCounter * 0.1}s"><h5 class="fw-bold text-dark border-bottom pb-3 mb-3">${s.label}</h5><div class="d-flex flex-wrap gap-2 mb-2"><div class="stat-detail-badge text-success"><i class="bi bi-emoji-smile-fill"></i> ${s.labelA}: <b>${s.agree}</b> (${pAgree}%)</div><div class="stat-detail-badge text-warning" style="color:#d35400!important"><i class="bi bi-emoji-neutral-fill"></i> ${s.labelN}: <b>${s.neutral}</b> (${pNeutral}%)</div><div class="stat-detail-badge text-danger"><i class="bi bi-emoji-frown-fill"></i> ${s.labelD}: <b>${s.disagree}</b> (${pDisagree}%)</div></div><div class="progress"><div class="progress-bar bg-success" style="width: 0%" data-width="${pAgree}%"></div><div class="progress-bar bg-warning" style="width: 0%" data-width="${pNeutral}%"></div><div class="progress-bar bg-danger" style="width: 0%" data-width="${pDisagree}%"></div></div></div>`;
+                    delayCounter++;
+                });
+
+                // 教師意見
+                delayCounter++;
+                html += `<div class="section-card teacher-card animate-up" style="animation-delay: ${delayCounter * 0.1}s"><h5 class="fw-bold text-dark border-bottom pb-3 mb-3">5. 其他意見</h5>${stats.comments.length > 0 ? `<ul class="list-group list-group-flush">${stats.comments.map(c => `<li class="list-group-item"><i class="bi bi-chat-quote me-2 text-muted"></i>${c}</li>`).join('')}</ul>` : '<p class="text-muted fst-italic">暫無意見。</p>'}</div>`;
+
+                // 教師提交狀況網格 (1-55號)
+                delayCounter++;
+                let submittedCount = 0;
+                for(let i=1; i<=55; i++) { if(submittedTeachers.has(i)) submittedCount++; }
+
+                let teacherGridHtml = `
+                <div class="section-card teacher-card animate-up" style="animation-delay: ${delayCounter * 0.1}s">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <h5 class="fw-bold text-dark m-0"><i class="bi bi-grid-3x3-gap-fill me-2"></i>教師提交狀況</h5>
+                        <span class="badge rounded-pill" style="background-color: var(--teacher-color);">已提交 ${submittedCount} / 55 人</span>
+                    </div>
+                    <div class="class-grid-container" style="grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));">
+                `;
+                
+                for (let i = 1; i <= 55; i++) {
+                    if(!teacherNames[i]) continue; // 跳過沒有名單的號碼
+                    const isDone = submittedTeachers.has(i);
+                    const statusClass = isDone ? 'done-teacher' : '';
+                    const icon = isDone ? '<i class="bi bi-check-lg"></i>' : '';
+                    const name = teacherNames[i];
+                    teacherGridHtml += `<div class="class-status-badge ${statusClass}">${name} ${icon}</div>`;
+                }
+                teacherGridHtml += `</div></div>`;
+                html += teacherGridHtml;
+
+                contentDiv.innerHTML = html;
+                requestAnimationFrame(() => { document.querySelectorAll('.counter-anim').forEach(el => animateValue(el, 0, parseInt(el.getAttribute('data-target')), 1000)); document.querySelectorAll('.progress-bar').forEach(el => el.style.width = el.getAttribute('data-width')); });
+            } catch (error) { console.error(error); contentDiv.innerHTML = `<div class="alert alert-danger shadow-sm">讀取失敗。</div>`; }
+        }
+
+        // ================= Student Stats =================
+        async function loadStudentStats() {
+            const contentDiv = document.getElementById('student-stats-content');
+            contentDiv.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div><p class="mt-2 text-muted">正在連線資料庫...</p></div>';
+            try {
+                const querySnapshot = await getDocs(collection(db, STUDENT_COLLECTION));
+                const latestSurveys = {}; 
+                const allClassesSubmitted = new Set();
+                querySnapshot.forEach((doc) => {
+                    const d = doc.data();
+                    const key = `${d.grade}${d.class}`;
+                    const docTime = d.timestamp ? (d.timestamp.seconds * 1000) : 0;
+                    if (!latestSurveys[key] || docTime > latestSurveys[key].docTime) latestSurveys[key] = { ...d, docTime: docTime };
+                });
+                
+                const filteredData = Object.values(latestSurveys);
+                filteredData.forEach(d => allClassesSubmitted.add(`${d.grade}${d.class}`));
+                
+                let totalRespondents = 0;
+                let stats = {
+                    q1: { agree: 0, neutral: 0, disagree: 0, label: "1. 我認同在禮堂的「中醫藥文化的智慧」講座能培養我對中華文化傳統的欣賞及國民身份的認同。" },
+                    q2: { agree: 0, neutral: 0, disagree: 0, label: "2. 我認同在閱讀日前的中醫預習活動（工作紙或網上測試）能幫助我初步認識講座內容。" },
+                    q3: { agree: 0, neutral: 0, disagree: 0, label: "3. 我認同透過繪本《情緒大飯店》的故事，能協助我加強發展正面的價值觀（如仁愛、同理心、尊重他人）。" },
+                    q4: { agree: 0, neutral: 0, disagree: 0, label: "4. 我認同活動日能提升我閱讀健康生活類圖書（包括身、心靈）的興趣。" },
+                    q5: { a: {count:0, label:"A. 中醫藥講座"}, b: {count:0, label:"B. 繪本共讀《情緒大飯店》"}, c: {count:0, label:"C. 安靜閱讀"}, d: {count:0, label:"D. 校長、老師及同學圖書分享"}, label: "5. 你最喜歡哪一個活動？" }
+                };
+                
+                filteredData.forEach(d => {
+                    totalRespondents += d.totalCount;
+                    ['q1', 'q2', 'q3', 'q4'].forEach(q => { 
+                        if(d.data[q]) { 
+                            stats[q].agree += d.data[q].agree||0; 
+                            stats[q].neutral += d.data[q].neutral||0; 
+                            stats[q].disagree += d.data[q].disagree||0; 
+                        }
+                    });
+                    if(d.data.q5) { 
+                        for (const [k, v] of Object.entries(d.data.q5)) { 
+                            if(stats.q5[k]) stats.q5[k].count += v; 
+                        }
+                    }
+                });
+
+                if (totalRespondents === 0) { contentDiv.innerHTML = '<div class="alert alert-info text-center">暫無數據。</div>'; return; }
+
+                // 加入新的漸變背景
+                let html = `<div class="row mb-4 animate-up"><div class="col-12"><div class="card bg-primary text-white text-center p-4 border-0 shadow" style="background: linear-gradient(135deg, var(--primary-color) 0%, #4caf50 50%, #81c784 100%); border-radius: 20px;"><h1 class="m-0 display-3 fw-bold counter-anim" data-target="${totalRespondents}">0</h1><p class="m-0 opacity-75">學生總作答人數</p></div></div></div>`;
+                
+                ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+                    const s = stats[q]; const base = totalRespondents;
+                    const pa = base ? Math.round((s.agree/base)*100):0; const pn = base ? Math.round((s.neutral/base)*100):0; const pd = base ? Math.round((s.disagree/base)*100):0;
+                    html += `<div class="section-card animate-up"><h5 class="fw-bold text-dark border-bottom pb-3 mb-3">${s.label}</h5><div class="d-flex flex-wrap gap-2 mb-2"><div class="stat-detail-badge text-success">認同: <b>${s.agree}/${base}</b> (${pa}%)</div><div class="stat-detail-badge text-warning" style="color:#d35400!important">中立: <b>${s.neutral}/${base}</b> (${pn}%)</div><div class="stat-detail-badge text-danger">不認同: <b>${s.disagree}/${base}</b> (${pd}%)</div></div><div class="progress"><div class="progress-bar bg-success" style="width:0%" data-width="${pa}%"></div><div class="progress-bar bg-warning" style="width:0%" data-width="${pn}%"></div><div class="progress-bar bg-danger" style="width:0%" data-width="${pd}%"></div></div></div>`;
+                });
+
+                let q5Html = `<div class="section-card animate-up"><h5 class="fw-bold text-dark border-bottom pb-3 mb-3">${stats.q5.label}</h5>`;
+                for (const [key, obj] of Object.entries(stats.q5)) {
+                    if (key === 'label') continue;
+                    let base = totalRespondents;
+                    const pct = base ? Math.round((obj.count/base)*100) : 0;
+                    q5Html += `<div class="mb-3"><div class="d-flex justify-content-between mb-1 align-items-end"><span>${obj.label}</span><span class="small fw-bold text-muted">${obj.count}/${base} 人 (${pct}%)</span></div><div class="progress" style="height: 20px;"><div class="progress-bar" style="width:0%; background-color: var(--secondary-color);" data-width="${pct}%"></div></div></div>`;
+                }
+                html += q5Html + `</div>`;
+
+                let classGridHtml = `<div class="section-card animate-up"><div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom"><h5 class="fw-bold text-dark m-0">班級交卷狀況</h5><span class="badge bg-primary rounded-pill">已收回 ${allClassesSubmitted.size} / 30 班</span></div><div class="class-grid-container">`;
+                for (let g = 1; g <= 6; g++) { ['A', 'B', 'C', 'D', 'E'].forEach(cls => { const isDone = allClassesSubmitted.has(`${g}${cls}`); classGridHtml += `<div class="class-status-badge ${isDone?'done':''}">${g}${cls} ${isDone?'<i class="bi bi-check-lg"></i>':''}</div>`; }); }
+                html += classGridHtml + `</div></div>`;
+                
+                contentDiv.innerHTML = html;
+                requestAnimationFrame(() => { document.querySelectorAll('.counter-anim').forEach(el => animateValue(el, 0, parseInt(el.getAttribute('data-target')), 1000)); document.querySelectorAll('.progress-bar').forEach(el => el.style.width = el.getAttribute('data-width')); });
+            } catch (error) { console.error(error); contentDiv.innerHTML = '<div class="alert alert-danger">讀取失敗。</div>'; }
+        }
+
+        // Utils
+        function animateValue(obj, start, end, duration) { let startTimestamp = null; const step = (timestamp) => { if (!startTimestamp) startTimestamp = timestamp; const progress = Math.min((timestamp - startTimestamp) / duration, 1); obj.innerHTML = Math.floor(progress * (end - start) + start); if (progress < 1) window.requestAnimationFrame(step); }; window.requestAnimationFrame(step); }
+        const triggerConfetti = () => { const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d'); canvas.style.display = 'block'; canvas.width = window.innerWidth; canvas.height = window.innerHeight; const particles = []; for(let i=0; i<150; i++) particles.push({ x: canvas.width/2, y: canvas.height/2, vx: (Math.random()-0.5)*15, vy: (Math.random()-1)*15, color: ['#2e7d32','#d35400','#f1c40f'][Math.floor(Math.random()*3)], size: Math.random()*8+4, life: 100 }); const draw = () => { ctx.clearRect(0,0,canvas.width,canvas.height); let active = false; particles.forEach(p => { if(p.life>0) { active=true; p.x+=p.vx; p.y+=p.vy; p.vy+=0.5; p.life--; ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill(); } }); if(active) requestAnimationFrame(draw); else canvas.style.display='none'; }; draw(); };
+    </script>
+</body>
+</html>
